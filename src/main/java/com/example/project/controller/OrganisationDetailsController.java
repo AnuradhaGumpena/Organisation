@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/orgDetails")
 public class OrganisationDetailsController {
@@ -46,4 +49,21 @@ public class OrganisationDetailsController {
                     .body("OrganisationDetails not found");
         }
     }
+
+    @PostMapping("/filter")
+    public ResponseEntity<List<OrganisationDetails>> fetchOrganisations(
+            @RequestBody Map<String, String> request) {
+
+        String filter = request.get("filter"); // "all", "active", "inactive"
+        List<OrganisationDetails> result = organisationDetailsService.fetchByFilter(filter);
+        return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/fetchById")
+    public ResponseEntity<OrganisationDetails> fetchById(@RequestBody Map<String, Long> request) {
+        Long orgDetailsId = request.get("orgDetailsId");
+        OrganisationDetails details = organisationDetailsService.getOrganisationDetailsById(orgDetailsId);
+        return ResponseEntity.ok(details);
+    }
+
 }

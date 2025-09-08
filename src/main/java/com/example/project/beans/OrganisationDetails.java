@@ -51,15 +51,15 @@ public class OrganisationDetails {
         @Schema(description = "License number of the organisation", example = "LIC-987654")
         private String licenseNo;
         @Schema(description = "Narcotics control license number", example = "NARCO-2025-001")
-        private String narcoSH;
+        private String narcoSh;
         @Schema(description = "Tax Deduction and Collection Account Number (TAN)", example = "HYDT12345A")
         private String tanNo;
         @Schema(description = "Terms and conditions of the organisation", example = "Payment should be made within 30 days of invoice")
         private String termsConditions;
         @Schema(description = "Flag to indicate if the organisation is active", example = "true")
-        private boolean isActive;
+        private Boolean isActive;
         @Schema(description = "Flag to indicate if the organisation is enabled in the system", example = "true")
-        private boolean isEnable;
+        private Boolean isEnable;
         @Schema(description = "Random number for Organisation", example = "TEC9464fefa-ef50-4425-82e9-ea228265ec41")
         private String associateOrgId;
         @Schema(description = "Current time", example = "2025-08-19 11:42:06.981954")

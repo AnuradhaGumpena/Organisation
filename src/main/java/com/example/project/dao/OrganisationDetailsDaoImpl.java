@@ -3,13 +3,13 @@ package com.example.project.dao;
 import com.example.project.beans.OrganisationDetails;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.PropertySource;
-import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -29,6 +29,18 @@ public class OrganisationDetailsDaoImpl implements OrganisationDetailsDao{
 
     @Value("${queries.softDeleteOrgDetails}")
     private String softDeleteQuery;
+
+    @Value("${queries.fetch.all}")
+    private String fetchAll;
+
+    @Value("${queries.fetch.active}")
+    private String fetchActive;
+
+    @Value("${queries.fetch.inactive}")
+    private String fetchInactive;
+
+    @Value("${queries.fetch.byId}")
+    private String fetchById;
 
     public OrganisationDetailsDaoImpl(NamedParameterJdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -68,7 +80,7 @@ public class OrganisationDetailsDaoImpl implements OrganisationDetailsDao{
                 .addValue("countryId", orgDetails.getCountryId())
                 .addValue("gstNo", orgDetails.getGstNo())
                 .addValue("licenseNo", orgDetails.getLicenseNo())
-                .addValue("narcoSH", orgDetails.getNarcoSH())
+                .addValue("narcoSH", orgDetails.getNarcoSh())
                 .addValue("tanNo", orgDetails.getTanNo())
                 .addValue("termsConditions", orgDetails.getTermsConditions())
                 .addValue("associateOrgId", orgDetails.getAssociateOrgId()) // always set
@@ -95,4 +107,32 @@ public class OrganisationDetailsDaoImpl implements OrganisationDetailsDao{
 
         return jdbcTemplate.update(softDeleteQuery, params); // returns affected row count
     }
+
+    @Override
+    public List<OrganisationDetails> fetchByFilter(String filter) {
+        String queryKey;
+        switch (filter.toLowerCase()) {
+            case "active":
+                queryKey = fetchActive;
+                break;
+            case "inactive":
+                queryKey = fetchInactive;
+                break;
+            default:
+                queryKey = fetchAll;
+        }
+        return jdbcTemplate.query(queryKey, new BeanPropertyRowMapper<>(OrganisationDetails.class));
+    }
+
+    @Override
+    public OrganisationDetails fetchById(Long orgDetailsId) {
+
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("orgDetailsId", orgDetailsId);
+
+        return jdbcTemplate.queryForObject(
+                fetchById, params, new BeanPropertyRowMapper<>(OrganisationDetails.class)
+        );
+    }
+
 }

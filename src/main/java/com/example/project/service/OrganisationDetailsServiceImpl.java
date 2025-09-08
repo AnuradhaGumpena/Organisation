@@ -5,7 +5,7 @@ import com.example.project.dao.OrganisationDetailsDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.UUID;
+import java.util.List;
 
 @Service
 public class OrganisationDetailsServiceImpl implements OraganisationDetailsService{
@@ -41,5 +41,15 @@ public class OrganisationDetailsServiceImpl implements OraganisationDetailsServi
     public boolean softDelete(Long id) {
         int rowsAffected = organisationDetailsDao.softDelete(id);
         return rowsAffected > 0;
+    }
+
+    @Override
+    public List<OrganisationDetails> fetchByFilter(String filter) {
+        return organisationDetailsDao.fetchByFilter(filter);
+    }
+
+    @Override
+    public OrganisationDetails getOrganisationDetailsById(Long orgDetailsId) {
+        return organisationDetailsDao.fetchById(orgDetailsId);
     }
 }
