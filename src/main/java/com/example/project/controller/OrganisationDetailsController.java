@@ -40,8 +40,10 @@ public class OrganisationDetailsController {
     }
 
     @PostMapping("/softDeleteOrgDetails")
-    public ResponseEntity<String> softDeleteOrgDetails(@RequestBody Long id) {
-        boolean deleted = organisationDetailsService.softDelete(id);
+    public ResponseEntity<String> softDeleteOrganisation(@RequestBody Map<String, Long> request) {
+        Long orgDetailsId = request.get("orgDetailsId");
+
+        boolean deleted = organisationDetailsService.softDelete(orgDetailsId);
         if (deleted) {
             return ResponseEntity.ok("OrganisationDetails soft deleted successfully");
         } else {

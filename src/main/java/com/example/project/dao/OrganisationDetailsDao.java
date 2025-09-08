@@ -7,7 +7,7 @@ import java.util.List;
 public interface OrganisationDetailsDao {
     void saveOrUpdate(OrganisationDetails organisationDetails);
     boolean updateActiveStatus(Long orgDetailsId, boolean isActive);
-    int softDelete(Long id);
+    boolean softDelete(Long id);
     List<OrganisationDetails> fetchByFilter(String filter);
     OrganisationDetails fetchById(Long orgDetailsId);
 }

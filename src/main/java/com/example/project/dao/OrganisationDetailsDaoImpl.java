@@ -98,14 +98,14 @@ public class OrganisationDetailsDaoImpl implements OrganisationDetailsDao{
     }
 
     @Override
-    public int softDelete(Long id) {
-
+    public boolean softDelete(Long id) {
 
         MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("id", id)
-                .addValue("deletedTime", LocalDateTime.now());
+                .addValue("orgDetailsId", id);
 
-        return jdbcTemplate.update(softDeleteQuery, params); // returns affected row count
+        int rows = jdbcTemplate.update(softDeleteQuery, params);
+        return rows > 0; // true if record updated
+
     }
 
     @Override

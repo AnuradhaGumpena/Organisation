@@ -2,6 +2,7 @@ package com.example.project.service;
 
 import com.example.project.beans.OrganisationDetails;
 import com.example.project.dao.OrganisationDetailsDao;
+import com.example.project.utils.OrganisationValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,11 @@ public class OrganisationDetailsServiceImpl implements OraganisationDetailsServi
 
     @Override
     public String addOrganisationDetails(OrganisationDetails organisationDetails) {
+        List<String> errors = OrganisationValidator.validate(organisationDetails);
 
+        if (!errors.isEmpty()) {
+            throw new IllegalArgumentException(String.join(", ", errors));
+        }
             if (organisationDetails.getOrgDetailsId() == null) {
                 // Insert case
                 organisationDetailsDao.saveOrUpdate(organisationDetails);
@@ -39,8 +44,7 @@ public class OrganisationDetailsServiceImpl implements OraganisationDetailsServi
 
     @Override
     public boolean softDelete(Long id) {
-        int rowsAffected = organisationDetailsDao.softDelete(id);
-        return rowsAffected > 0;
+        return organisationDetailsDao.softDelete(id);
     }
 
     @Override
